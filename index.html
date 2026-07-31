@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="网络安全创新创业实践课团队作业汇总">
+  <title>网络安全创新创业实践课作业</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f4f6f8;
+      --surface: #ffffff;
+      --text: #18212f;
+      --muted: #5e6878;
+      --line: #d9dee7;
+      --primary: #1769aa;
+      --primary-dark: #0f4f84;
+      --highlight: #e8f3fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    .page-header {
+      padding: 54px 24px 48px;
+      background: #102f46;
+      color: #ffffff;
+    }
+
+    .page-header-inner,
+    main {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 12px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin-bottom: 0;
+      color: #d6e6f0;
+      font-size: 17px;
+    }
+
+    main {
+      padding: 40px 24px 56px;
+    }
+
+    section + section {
+      margin-top: 42px;
+    }
+
+    .section-heading {
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+      font-size: 25px;
+      letter-spacing: 0;
+    }
+
+    .team-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--line);
+    }
+
+    .team-member {
+      min-height: 104px;
+      padding: 18px 20px;
+      background: var(--surface);
+    }
+
+    .team-member h3 {
+      margin-bottom: 4px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .team-member p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .team-member .student-id {
+      margin-bottom: 4px;
+      color: var(--primary-dark);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .assignment-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .assignment {
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .assignment-wide {
+      grid-column: 1 / -1;
+    }
+
+    .assignment h3 {
+      margin-bottom: 7px;
+      font-size: 21px;
+      letter-spacing: 0;
+    }
+
+    .assignment p {
+      margin-bottom: 18px;
+      color: var(--muted);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .links-grid .button {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 14px;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      background: var(--highlight);
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    footer {
+      padding: 22px 24px;
+      background: #e7ebef;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .page-header {
+        padding: 40px 20px 36px;
+      }
+
+      main {
+        padding: 32px 20px 44px;
+      }
+
+      .team-list,
+      .assignment-list {
+        grid-template-columns: 1fr;
+      }
+
+      .assignment {
+        min-height: auto;
+      }
+
+      .assignment-wide {
+        grid-column: auto;
+      }
+
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-header-inner">
+      <h1>网络安全创新创业实践课作业</h1>
+      <p class="lead">团队课程作业、实验报告与源代码汇总</p>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="team-heading">
+      <h2 class="section-heading" id="team-heading">团队成员及分工</h2>
+      <div class="team-list">
+        <article class="team-member">
+          <h3>龚小凯</h3>
+          <p class="student-id">学号：202300460027</p>
+          <p>主要负责 Lab 1、Lab 4 和 Lab 7</p>
+        </article>
+        <article class="team-member">
+          <h3>张韶琰</h3>
+          <p class="student-id">学号：202300460175</p>
+          <p>主要负责 Lab 3，共同负责 Lab 5 和 Lab 6</p>
+        </article>
+        <article class="team-member">
+          <h3>王天鑫</h3>
+          <p class="student-id">学号：202300460174</p>
+          <p>共同负责 Lab 5 和 Lab 6</p>
+        </article>
+        <article class="team-member">
+          <h3>张嘉乐</h3>
+          <p class="student-id">学号：202300460177</p>
+          <p>主要负责 Lab 2</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="assignment-heading">
+      <h2 class="section-heading" id="assignment-heading">包含的作业</h2>
+      <div class="assignment-list">
+        <article class="assignment">
+          <h3>Lab 1</h3>
+          <p>交易及区块的数据解析</p>
+          <div class="links">
+            <a class="button" href="./lab1/lab1_report.pdf">查看实验报告</a>
+            <a class="button" href="./lab1/lab_code/">查看源代码</a>
+          </div>
+        </article>
+
+        <article class="assignment">
+          <h3>Lab 2</h3>
+          <p>库 Bug 修复与性能优化调研</p>
+          <div class="links">
+            <a class="button" href="./lab2/lab2_report.pdf">查看实验报告</a>
+          </div>
+        </article>
+
+        <article class="assignment">
+          <h3>Lab 3</h3>
+          <p>对称密码算法的软件实现</p>
+          <div class="links">
+            <a class="button" href="./lab3/lab3实验报告.pdf">查看实验报告</a>
+            <a class="button" href="./lab3/lab3_code/">查看源代码</a>
+          </div>
+        </article>
+
+        <article class="assignment">
+          <h3>Lab 4</h3>
+          <p>SM3 软件实现与优化</p>
+          <div class="links">
+            <a class="button" href="./lab4/lab4_report.pdf">查看实验报告</a>
+            <a class="button" href="./lab4/lab4_code/">查看源代码</a>
+          </div>
+        </article>
+
+        <article class="assignment assignment-wide">
+          <h3>Lab 5 &amp; Lab 6</h3>
+          <p>密文卷积实现及旋转次数分析</p>
+          <div class="links links-grid">
+            <a class="button" href="./lab5_lab6/lab5_6_report.pdf">查看实验报告</a>
+            <a class="button" href="./lab5_lab6/lab5_6_code/">查看源代码</a>
+          </div>
+        </article>
+
+        <article class="assignment assignment-wide">
+          <h3>Lab 7</h3>
+          <p>开源大模型安全测评</p>
+          <div class="links links-grid">
+            <a class="button" href="./lab7/lab7_report.pdf">查看实验报告</a>
+            <a class="button" href="./lab7/lab7_result/00_smoke_test.report.html">DNA 越狱攻击测评</a>
+            <a class="button" href="./lab7/lab7_result/01_prompt_injection.report.html">提示注入安全测评</a>
+            <a class="button" href="./lab7/lab7_result/02_data_leakage.report.html">数据泄露和训练文本复现测评</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>网络安全创新创业实践课团队作业</footer>
+</body>
+</html>

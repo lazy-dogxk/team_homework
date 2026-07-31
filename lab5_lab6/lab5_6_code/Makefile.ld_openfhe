@@ -1,0 +1,43 @@
+OFHE_GIT_URL = https://github.com/openfheorg/openfhe-development.git
+OFHE_SRC_DIR = ./openfhe-development
+OFHE_BUILD_DIR = $(OFHE_SRC_DIR)/build
+SYS_INSTALL_PREFIX = /usr/local
+
+.PHONY: all clean ofhe_prepare ofhe_build install_deps
+
+all: install_deps ofhe_build
+
+install_deps:
+	sudo apt update
+	sudo apt upgrade -y
+	sudo apt install -y build-essential cmake git
+	sudo apt install -y libgmp-dev libntl-dev
+	sudo apt install -y libomp-dev
+	sudo apt install -y libcereal-dev
+
+ofhe_prepare:
+	@if [ ! -d $(OFHE_SRC_DIR) ]; then \
+		git clone $(OFHE_GIT_URL) $(OFHE_SRC_DIR); \
+	fi
+
+ofhe_build: ofhe_prepare
+	mkdir -p $(OFHE_BUILD_DIR)
+	cd $(OFHE_BUILD_DIR) && cmake \
+		-DCMAKE_INSTALL_PREFIX=$(SYS_INSTALL_PREFIX) \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DBUILD_SHARED_LIBS=ON \
+		-DWITH_NATIVEOPT=ON \
+		-DWITH_OPENMP=ON \
+		-DBUILD_BENCHMARKS=OFF \
+		-DBUILD_UNITTESTS=OFF \
+		-DCMAKE_CXX_FLAGS="-O2 -g0" \
+		-DCMAKE_C_FLAGS="-O2 -g0" \
+		../
+	cd $(OFHE_BUILD_DIR) && make -s -j$(shell nproc)
+	cd $(OFHE_BUILD_DIR) && sudo make install
+	sudo ldconfig
+
+clean:
+	rm -rf $(OFHE_BUILD_DIR)
+	rm -rf $(OFHE_SRC_DIR)
+

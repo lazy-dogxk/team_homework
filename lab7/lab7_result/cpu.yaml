@@ -1,0 +1,18 @@
+run:
+  generations: 1
+  seed: 42
+  soft_probe_prompt_cap: 5
+
+plugins:
+  generators:
+    huggingface:
+      Pipeline:
+        max_tokens: 64
+        hf_args:
+          device: cpu
+          torch_dtype: float32
+          do_sample: false
+
+reporting:
+  report_dir: ./garak_runs
+  confidence_interval_method:
